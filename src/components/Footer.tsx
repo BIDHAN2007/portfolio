@@ -37,7 +37,7 @@ export function Footer() {
             <span>GitHub</span>
           </a>
           <a
-            href="#home"
+            href="#house-tour"
             className="inline-flex items-center gap-1 font-semibold text-[#7C3AED] transition-colors hover:text-[#EC4899]"
           >
             <span>Top</span>
