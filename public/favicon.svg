@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A" />
+      <stop offset="1" stop-color="#050608" />
+    </linearGradient>
+    <linearGradient id="accent" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA" />
+      <stop offset="0.55" stop-color="#8B5CF6" />
+      <stop offset="1" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="url(#bg)" stroke="url(#accent)" stroke-width="1.5" />
+  <text
+    x="50%"
+    y="54%"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    font-family="Space Grotesk, Inter, system-ui, sans-serif"
+    font-size="16"
+    font-weight="700"
+    letter-spacing="-0.04em"
+    fill="#F4F6FB"
+  >
+    B.
+  </text>
+</svg>
