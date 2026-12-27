@@ -75,7 +75,7 @@ export function TourModals({ modal, onClose }: TourModalsProps) {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-slate-200 bg-white shadow-[0_36px_90px_-24px_rgba(15,23,42,0.35)]"
           >
-            <div className="h-2 w-full bg-gradient-to-r from-[#2563EB] via-[#7C3AED] via-55% via-[#EC4899] to-[#F59E0B]" />
+            <div className="h-2 w-full bg-gradient-to-r from-[#9B1C31] via-[#C6922B] to-[#9B1C31]" />
             <button
               type="button"
               onClick={onClose}
@@ -141,7 +141,7 @@ export function TourModals({ modal, onClose }: TourModalsProps) {
                       href={modal.item.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="btn-colorful inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[13.5px] font-semibold"
+                      className="btn-crimson inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[13.5px] font-semibold"
                     >
                       <span>Open Live Site</span>
                       <ArrowUpRight className="h-4 w-4" />
@@ -176,7 +176,7 @@ export function TourModals({ modal, onClose }: TourModalsProps) {
                     href="https://github.com/BIDHAN2007"
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-colorful mt-6 inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[13.5px] font-semibold"
+                    className="btn-crimson mt-6 inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[13.5px] font-semibold"
                   >
                     <Github className="h-4 w-4" />
                     <span>Follow BIDHAN2007</span>
@@ -285,7 +285,7 @@ export function TourModals({ modal, onClose }: TourModalsProps) {
                       />
                       <button
                         type="submit"
-                        className="btn-colorful inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-semibold"
+                        className="btn-crimson inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-semibold"
                       >
                         <span>Send Message</span>
                         <Send className="h-3.5 w-3.5" />
