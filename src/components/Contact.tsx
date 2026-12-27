@@ -68,8 +68,8 @@ export function Contact() {
           <div className="relative z-10 grid gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <SectionHeading
-                index="05"
-                eyebrow="Contact"
+                index="06"
+                eyebrow="Garden Courtyard · Contact"
                 title="Let's connect and"
                 accentWord="build together."
                 description="Whether you want to talk about web development, student collaborations, learning opportunities, or an idea worth building—I'm always glad to connect."

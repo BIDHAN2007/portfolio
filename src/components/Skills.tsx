@@ -64,8 +64,8 @@ export function Skills() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            index="02"
-            eyebrow="Skills & Technologies"
+            index="04"
+            eyebrow="Ground Floor · Technology Workshop"
             title="Foundations and"
             accentWord="areas of learning."
             description="An honest view of the languages, web technologies, and emerging fields I am actively studying and exploring—without inflated scores or invented certifications."

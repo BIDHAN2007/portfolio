@@ -26,15 +26,45 @@ const PILLAR_STYLES = [
   },
 ] as const;
 
+const HOUSE_STATS = [
+  { value: '05', label: 'Interactive Rooms', color: 'text-[#2563EB]' },
+  { value: '02', label: 'House Floors', color: 'text-[#7C3AED]' },
+  { value: '13', label: 'Skills & Areas', color: 'text-[#DB2777]' },
+  { value: '01', label: 'Live Platform', color: 'text-[#059669]' },
+] as const;
+
 export function About() {
   return (
     <section id="about" className="relative scroll-mt-20 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        {/* KAGE-inspired Threshold Metrics Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.5 }}
+          className="mb-14 grid grid-cols-2 gap-4 sm:grid-cols-4"
+        >
+          {HOUSE_STATS.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-[0_12px_28px_-20px_rgba(15,23,42,0.16)]"
+            >
+              <p className={`font-display text-[32px] font-bold leading-none tracking-[-0.03em] sm:text-[38px] ${stat.color}`}>
+                {stat.value}
+              </p>
+              <p className="mt-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </motion.div>
+
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
               index="01"
-              eyebrow="About Me"
+              eyebrow="The Gate · About"
               title="Curiosity driven by"
               accentWord="building."
             />

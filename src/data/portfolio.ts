@@ -207,6 +207,113 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+export type RoomId = 'projects' | 'tech' | 'upcoming' | 'journey' | 'contact';
+
+export interface HouseRoom {
+  id: RoomId;
+  index: string;
+  floor: 'Ground Floor' | 'Upper Floor' | 'Courtyard';
+  name: string;
+  shortLabel: string;
+  subtitle: string;
+  description: string;
+  sectionId: string;
+  accentFrom: string;
+  accentTo: string;
+  softBg: string;
+  border: string;
+  text: string;
+  highlights: string[];
+}
+
+export const HOUSE_ROOMS: HouseRoom[] = [
+  {
+    id: 'projects',
+    index: '01',
+    floor: 'Ground Floor',
+    name: 'Projects Hall',
+    shortLabel: 'Projects',
+    subtitle: 'CampusConnect · Live Web Platform',
+    description:
+      'Step inside the main hall to explore live web builds—starting with CampusConnect, designed for college event discovery, registration, communities, and collaboration.',
+    sectionId: 'projects',
+    accentFrom: '#2563EB',
+    accentTo: '#38BDF8',
+    softBg: '#EFF6FF',
+    border: '#BFDBFE',
+    text: '#1D4ED8',
+    highlights: ['Event Discovery', 'Registration', 'Communities', 'Live on Vercel'],
+  },
+  {
+    id: 'tech',
+    index: '02',
+    floor: 'Ground Floor',
+    name: 'Technology Workshop',
+    shortLabel: 'Tech Stack',
+    subtitle: 'Languages, Web & Foundations',
+    description:
+      'The workbench room showcasing every language, frontend tool, backend fundamental, and emerging area currently under active study—honest and organized by stage.',
+    sectionId: 'skills',
+    accentFrom: '#7C3AED',
+    accentTo: '#A855F7',
+    softBg: '#F5F3FF',
+    border: '#DDD6FE',
+    text: '#6D28D9',
+    highlights: ['Python · C · Java · JS', 'HTML · CSS · React', 'PHP & Backend', 'AI/ML & Security'],
+  },
+  {
+    id: 'upcoming',
+    index: '03',
+    floor: 'Upper Floor',
+    name: 'Future Lab',
+    shortLabel: 'Next Builds',
+    subtitle: 'Open Studio · Upcoming Projects',
+    description:
+      'Upstairs sits the open build bay reserved for upcoming web, Python, automation, AI/ML, and cybersecurity experiments as new projects ship.',
+    sectionId: 'projects',
+    accentFrom: '#EC4899',
+    accentTo: '#F97316',
+    softBg: '#FDF2F8',
+    border: '#FBCFE8',
+    text: '#BE185D',
+    highlights: ['Project 02 Slot', 'Python & Automation', 'AI / ML Experiments', 'Security Projects'],
+  },
+  {
+    id: 'journey',
+    index: '04',
+    floor: 'Upper Floor',
+    name: 'Study & Archive',
+    shortLabel: 'Journey',
+    subtitle: 'Education, Learning & Credentials',
+    description:
+      'The sunlit upper-floor library holding academic milestones (BCA Honours at Omdayal Group / MAKAUT), self-directed study, data analytics, and the 10-hour Cybersecurity credential.',
+    sectionId: 'experience',
+    accentFrom: '#059669',
+    accentTo: '#0891B2',
+    softBg: '#ECFDF5',
+    border: '#A7F3D0',
+    text: '#047857',
+    highlights: ['BCA Honours', 'MAKAUT Affiliated', 'Data Analytics', '10-Hr Cybersecurity'],
+  },
+  {
+    id: 'contact',
+    index: '05',
+    floor: 'Courtyard',
+    name: 'Garden Courtyard',
+    shortLabel: 'Contact',
+    subtitle: 'Connect & Collaborate',
+    description:
+      'Exit to the open-air courtyard to connect on GitHub, grab the email placeholder, or draft a message about collaborations, learning, or new ideas.',
+    sectionId: 'contact',
+    accentFrom: '#F59E0B',
+    accentTo: '#EC4899',
+    softBg: '#FFF7ED',
+    border: '#FED7AA',
+    text: '#C2410C',
+    highlights: ['GitHub: BIDHAN2007', 'Email (placeholder)', 'LinkedIn (placeholder)', 'Demo Message Form'],
+  },
+];
+
 export const JOURNEY: JourneyItem[] = [
   {
     id: 'bca',

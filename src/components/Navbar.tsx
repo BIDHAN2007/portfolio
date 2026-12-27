@@ -4,12 +4,13 @@ import { Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
+  { id: 'home', label: 'Garden' },
+  { id: 'about', label: 'Gate' },
+  { id: 'house', label: 'House' },
   { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'skills', label: 'Tech' },
+  { id: 'experience', label: 'Upper Floor' },
+  { id: 'contact', label: 'Courtyard' },
 ] as const;
 
 export function Navbar() {
@@ -60,7 +61,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-slate-200/80 bg-white/80 shadow-[0_6px_30px_-18px_rgba(15,23,42,0.18)] backdrop-blur-xl'
+          ? 'border-b border-slate-200/80 bg-white/82 shadow-[0_6px_30px_-18px_rgba(15,23,42,0.18)] backdrop-blur-xl'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
@@ -71,7 +72,7 @@ export function Navbar() {
         className="h-[2.5px] w-full bg-gradient-to-r from-[#2563EB] via-[#7C3AED] via-60% via-[#EC4899] to-[#F59E0B]"
       />
 
-      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-[70px] max-w-6xl items-center justify-between px-5 sm:px-8">
         {/* Monogram */}
         <a
           href="#home"
@@ -91,7 +92,7 @@ export function Navbar() {
         {/* Desktop navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-0.5 rounded-full border border-slate-200/80 bg-white/80 p-1 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.18)] backdrop-blur-md md:flex"
+          className="hidden items-center gap-0.5 rounded-full border border-slate-200/80 bg-white/85 p-1 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.18)] backdrop-blur-md lg:flex"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
@@ -100,7 +101,7 @@ export function Navbar() {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setActiveId(item.id)}
-                className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
+                className={`relative rounded-full px-3 py-1.5 text-[12.5px] font-medium transition-colors duration-200 ${
                   isActive ? 'text-[#4C1D95]' : 'text-slate-600 hover:text-[#0F172A]'
                 }`}
               >
@@ -118,12 +119,12 @@ export function Navbar() {
         </nav>
 
         {/* Desktop quick CTA */}
-        <div className="hidden items-center md:flex">
+        <div className="hidden items-center lg:flex">
           <a
-            href="#contact"
-            className="btn-colorful inline-flex items-center justify-center rounded-full px-4 py-2 text-[13px] font-semibold"
+            href="#house"
+            className="btn-colorful inline-flex items-center justify-center rounded-full px-4 py-2 text-[12.5px] font-semibold"
           >
-            Get in Touch
+            Enter House
           </a>
         </div>
 
@@ -134,7 +135,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white/90 text-[#0F172A] shadow-sm backdrop-blur-md md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white/90 text-[#0F172A] shadow-sm backdrop-blur-md lg:hidden"
         >
           {mobileOpen ? (
             <X className="h-4.5 w-4.5" strokeWidth={1.8} />
@@ -153,7 +154,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="border-b border-slate-200 bg-white/95 px-5 pb-6 pt-3 shadow-lg backdrop-blur-2xl md:hidden"
+            className="border-b border-slate-200 bg-white/95 px-5 pb-6 pt-3 shadow-lg backdrop-blur-2xl lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
