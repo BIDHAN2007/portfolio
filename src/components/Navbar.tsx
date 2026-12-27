@@ -60,15 +60,15 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-white/8 bg-[#050608]/80 backdrop-blur-xl'
+          ? 'border-b border-slate-200/80 bg-white/80 shadow-[0_6px_30px_-18px_rgba(15,23,42,0.18)] backdrop-blur-xl'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
-      {/* Subtle scroll progress hairline */}
+      {/* Colorful scroll progress hairline */}
       <motion.div
         aria-hidden="true"
         style={{ scaleX, transformOrigin: '0% 50%' }}
-        className="h-[1.5px] w-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#22D3EE]"
+        className="h-[2.5px] w-full bg-gradient-to-r from-[#2563EB] via-[#7C3AED] via-60% via-[#EC4899] to-[#F59E0B]"
       />
 
       <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5 sm:px-8">
@@ -76,12 +76,14 @@ export function Navbar() {
         <a
           href="#home"
           onClick={() => setActiveId('home')}
-          className="group inline-flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] rounded-lg"
+          className="group inline-flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED]"
         >
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-[#0D111A] font-display text-[15px] font-bold tracking-[-0.04em] text-white transition-all duration-200 group-hover:border-[#60A5FA]/50 group-hover:shadow-[0_0_20px_-4px_rgba(96,165,250,0.45)]">
-            B<span className="text-[#60A5FA]">.</span>
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] via-[#7C3AED] to-[#EC4899] p-[1.5px] shadow-[0_6px_16px_-6px_rgba(124,58,237,0.45)] transition-transform duration-200 group-hover:scale-105">
+            <span className="flex h-full w-full items-center justify-center rounded-[10.5px] bg-white font-display text-[15px] font-bold tracking-[-0.04em] text-[#0F172A]">
+              B<span className="text-[#7C3AED]">.</span>
+            </span>
           </span>
-          <span className="hidden font-display text-[15px] font-semibold tracking-[-0.02em] text-[#F4F6FB] sm:inline">
+          <span className="hidden font-display text-[15px] font-semibold tracking-[-0.02em] text-[#0F172A] sm:inline">
             {PROFILE.name}
           </span>
         </a>
@@ -89,7 +91,7 @@ export function Navbar() {
         {/* Desktop navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-0.5 rounded-full border border-white/8 bg-[#0B0F18]/75 p-1 backdrop-blur-md"
+          className="hidden items-center gap-0.5 rounded-full border border-slate-200/80 bg-white/80 p-1 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.18)] backdrop-blur-md md:flex"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
@@ -99,14 +101,14 @@ export function Navbar() {
                 href={`#${item.id}`}
                 onClick={() => setActiveId(item.id)}
                 className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
-                  isActive ? 'text-white' : 'text-[#93A3BC] hover:text-white'
+                  isActive ? 'text-[#4C1D95]' : 'text-slate-600 hover:text-[#0F172A]'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="activeNavPill"
                     transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 -z-10 rounded-full border border-white/12 bg-gradient-to-r from-[#3B82F6]/20 via-[#8B5CF6]/18 to-[#22D3EE]/14"
+                    className="absolute inset-0 -z-10 rounded-full border border-[#7C3AED]/20 bg-gradient-to-r from-[#EFF6FF] via-[#F5F3FF] to-[#FDF2F8]"
                   />
                 )}
                 {item.label}
@@ -116,10 +118,10 @@ export function Navbar() {
         </nav>
 
         {/* Desktop quick CTA */}
-        <div className="hidden md:flex items-center">
+        <div className="hidden items-center md:flex">
           <a
             href="#contact"
-            className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[13px] font-medium text-[#F4F6FB] transition-all duration-200 hover:border-[#60A5FA]/45 hover:bg-[#3B82F6]/15 hover:text-white"
+            className="btn-colorful inline-flex items-center justify-center rounded-full px-4 py-2 text-[13px] font-semibold"
           >
             Get in Touch
           </a>
@@ -132,7 +134,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-[#0B0F18]/80 text-[#F4F6FB] backdrop-blur-md md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white/90 text-[#0F172A] shadow-sm backdrop-blur-md md:hidden"
         >
           {mobileOpen ? (
             <X className="h-4.5 w-4.5" strokeWidth={1.8} />
@@ -151,7 +153,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="border-b border-white/10 bg-[#070A11]/95 px-5 pb-6 pt-3 backdrop-blur-2xl md:hidden"
+            className="border-b border-slate-200 bg-white/95 px-5 pb-6 pt-3 shadow-lg backdrop-blur-2xl md:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
@@ -166,13 +168,16 @@ export function Navbar() {
                     }}
                     className={`flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium transition-colors ${
                       isActive
-                        ? 'border border-[#60A5FA]/25 bg-[#3B82F6]/12 text-white'
-                        : 'text-[#A5B0C5] hover:bg-white/[0.04] hover:text-white'
+                        ? 'border border-[#7C3AED]/25 bg-gradient-to-r from-[#EFF6FF] via-[#F5F3FF] to-[#FDF2F8] text-[#4C1D95]'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-[#0F172A]'
                     }`}
                   >
                     <span>{item.label}</span>
                     {isActive && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#60A5FA]" aria-hidden="true" />
+                      <span
+                        className="h-2 w-2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#EC4899]"
+                        aria-hidden="true"
+                      />
                     )}
                   </a>
                 );

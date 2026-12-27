@@ -7,105 +7,126 @@ interface ProjectCardProps {
   project: ProjectItem;
 }
 
+const FOCUS_TAG_COLORS = [
+  'border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]',
+  'border-[#DDD6FE] bg-[#F5F3FF] text-[#6D28D9]',
+  'border-[#FBCFE8] bg-[#FDF2F8] text-[#BE185D]',
+  'border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]',
+  'border-[#FED7AA] bg-[#FFF7ED] text-[#C2410C]',
+] as const;
+
 /**
- * Abstract visual mockup depicting CampusConnect's core areas
+ * Bright, colorful UI mockup depicting CampusConnect's core areas
  * (event discovery, registration, communities, and collaboration).
- * Clearly stylized as a UI preview mockup rather than a live screenshot.
  */
 function CampusConnectMockup() {
   return (
-    <div className="relative h-full min-h-[300px] w-full overflow-hidden rounded-xl border border-white/10 bg-[#070A12] p-4 sm:p-6">
-      {/* Subtle internal glow */}
+    <div className="relative h-full min-h-[300px] w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-[#F8FAFF] via-[#FFFFFF] to-[#FFF5FA] p-4 shadow-[inset_0_1px_0_#fff] sm:p-6">
+      {/* Soft colorful corner washes */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full blur-[70px]"
+        className="pointer-events-none absolute -right-10 -top-10 h-52 w-52 rounded-full blur-[60px]"
         style={{
           background:
-            'radial-gradient(circle, rgba(59,130,246,0.28) 0%, rgba(139,92,246,0.14) 55%, transparent 100%)',
+            'radial-gradient(circle, rgba(124,58,237,0.22) 0%, rgba(236,72,153,0.16) 55%, transparent 100%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full blur-[60px]"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(37,99,235,0.2) 0%, rgba(8,145,178,0.14) 55%, transparent 100%)',
         }}
       />
 
       {/* Browser chrome */}
-      <div className="relative flex items-center justify-between border-b border-white/8 pb-3">
+      <div className="relative flex items-center justify-between border-b border-slate-200/80 pb-3">
         <div className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#FB7185]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#FBBF24]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#34D399]" />
         </div>
-        <div className="rounded-md border border-white/8 bg-white/[0.03] px-3 py-1 font-mono text-[10.5px] text-[#93A3BC]">
+        <div className="rounded-md border border-slate-200 bg-white/90 px-3 py-1 font-mono text-[10.5px] text-slate-600 shadow-sm">
           campusconnect-one-rouge.vercel.app
         </div>
-        <span className="h-2 w-2 rounded-full bg-[#22D3EE]" aria-hidden="true" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#059669]" aria-hidden="true" />
       </div>
 
       {/* Preview body */}
       <div className="relative mt-5 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#60A5FA]/25 bg-[#3B82F6]/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#93C5FD]">
-              <Compass className="h-3 w-3" strokeWidth={1.8} />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#1D4ED8]">
+              <Compass className="h-3 w-3" strokeWidth={2} />
               <span>College Event Hub</span>
             </span>
-            <p className="mt-2.5 font-display text-[22px] font-semibold tracking-[-0.025em] text-white sm:text-[25px]">
+            <p className="mt-2.5 font-display text-[22px] font-bold tracking-[-0.025em] text-[#0F172A] sm:text-[25px]">
               Discover. Register. Connect.
             </p>
-            <p className="mt-1 text-[12px] text-[#93A3BC]">
+            <p className="mt-1 text-[12px] text-slate-500">
               Interface preview concept · Student communities &amp; events
             </p>
           </div>
-          <div className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] px-3 py-1.5 text-[11px] font-medium text-white">
+          <div className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#EC4899] px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm">
             <span>Explore Events</span>
-            <ArrowUpRight className="h-3 w-3" strokeWidth={2} />
+            <ArrowUpRight className="h-3 w-3" strokeWidth={2.2} />
           </div>
         </div>
 
-        {/* Modular feature preview tiles */}
+        {/* Modular colorful feature preview tiles */}
         <div className="grid gap-3 pt-2 sm:grid-cols-3">
-          <div className="rounded-xl border border-white/8 bg-white/[0.025] p-3.5 transition-colors group-hover:border-[#60A5FA]/25">
-            <Calendar className="h-4 w-4 text-[#60A5FA]" strokeWidth={1.7} />
-            <p className="mt-3 font-display text-[13px] font-semibold text-[#F4F6FB]">
+          <div className="rounded-xl border border-[#BFDBFE]/80 bg-[#EFF6FF]/75 p-3.5 transition-transform duration-200 group-hover:-translate-y-0.5">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[#2563EB] shadow-sm">
+              <Calendar className="h-4 w-4" strokeWidth={1.9} />
+            </span>
+            <p className="mt-2.5 font-display text-[13px] font-bold text-[#1E3A8A]">
               Event Discovery
             </p>
-            <div className="mt-2.5 space-y-1.5">
-              <div className="h-1.5 w-full rounded-full bg-white/10" />
-              <div className="h-1.5 w-4/5 rounded-full bg-white/6" />
+            <div className="mt-2 space-y-1.5">
+              <div className="h-1.5 w-full rounded-full bg-[#2563EB]/20" />
+              <div className="h-1.5 w-4/5 rounded-full bg-[#2563EB]/12" />
             </div>
           </div>
 
-          <div className="rounded-xl border border-white/8 bg-white/[0.025] p-3.5 transition-colors group-hover:border-[#8B5CF6]/25">
-            <Users className="h-4 w-4 text-[#A78BFA]" strokeWidth={1.7} />
-            <p className="mt-3 font-display text-[13px] font-semibold text-[#F4F6FB]">
+          <div className="rounded-xl border border-[#DDD6FE]/80 bg-[#F5F3FF]/75 p-3.5 transition-transform duration-200 group-hover:-translate-y-0.5">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[#7C3AED] shadow-sm">
+              <Users className="h-4 w-4" strokeWidth={1.9} />
+            </span>
+            <p className="mt-2.5 font-display text-[13px] font-bold text-[#4C1D95]">
               Communities
             </p>
-            <div className="mt-2.5 space-y-1.5">
-              <div className="h-1.5 w-full rounded-full bg-white/10" />
-              <div className="h-1.5 w-3/4 rounded-full bg-white/6" />
+            <div className="mt-2 space-y-1.5">
+              <div className="h-1.5 w-full rounded-full bg-[#7C3AED]/20" />
+              <div className="h-1.5 w-3/4 rounded-full bg-[#7C3AED]/12" />
             </div>
           </div>
 
-          <div className="rounded-xl border border-white/8 bg-white/[0.025] p-3.5 transition-colors group-hover:border-[#22D3EE]/25">
-            <ArrowUpRight className="h-4 w-4 text-[#22D3EE]" strokeWidth={1.7} />
-            <p className="mt-3 font-display text-[13px] font-semibold text-[#F4F6FB]">
+          <div className="rounded-xl border border-[#FBCFE8]/80 bg-[#FDF2F8]/75 p-3.5 transition-transform duration-200 group-hover:-translate-y-0.5">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[#DB2777] shadow-sm">
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.9} />
+            </span>
+            <p className="mt-2.5 font-display text-[13px] font-bold text-[#831843]">
               Registration
             </p>
-            <div className="mt-2.5 space-y-1.5">
-              <div className="h-1.5 w-full rounded-full bg-white/10" />
-              <div className="h-1.5 w-2/3 rounded-full bg-white/6" />
+            <div className="mt-2 space-y-1.5">
+              <div className="h-1.5 w-full rounded-full bg-[#EC4899]/22" />
+              <div className="h-1.5 w-2/3 rounded-full bg-[#EC4899]/14" />
             </div>
           </div>
         </div>
 
         {/* Bottom collaboration bar */}
-        <div className="flex items-center justify-between rounded-xl border border-white/8 bg-[#0C111E] px-4 py-2.5">
+        <div className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white/95 px-4 py-2.5 shadow-sm">
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#3B82F6]/20 font-mono text-[10px] font-semibold text-[#93C5FD]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-[#2563EB] to-[#7C3AED] font-mono text-[10px] font-bold text-white">
               CC
             </span>
-            <span className="font-mono text-[11px] text-[#CBD5E1]">
+            <span className="font-mono text-[11px] font-medium text-[#334155]">
               Student Event Collaboration
             </span>
           </div>
-          <span className="rounded-full border border-[#22D3EE]/30 bg-[#22D3EE]/10 px-2.5 py-0.5 font-mono text-[10px] text-[#67E8F9]">
+          <span className="rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#047857]">
             Live
           </span>
         </div>
@@ -118,7 +139,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const prefersReduced = useReducedMotion();
   const mouseX = useMotionValue(50);
   const mouseY = useMotionValue(50);
-  const hoverGlow = useMotionTemplate`radial-gradient(480px circle at ${mouseX}% ${mouseY}%, rgba(59, 130, 246, 0.11), transparent 65%)`;
+  const hoverGlow = useMotionTemplate`radial-gradient(480px circle at ${mouseX}% ${mouseY}%, rgba(124, 58, 237, 0.08), transparent 65%)`;
 
   const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
     if (prefersReduced) return;
@@ -153,31 +174,31 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-mono text-[11.5px] font-medium text-[#60A5FA]">
+              <span className="font-mono text-[11.5px] font-semibold text-[#2563EB]">
                 PROJECT {project.index}
               </span>
-              <span className="h-1 w-1 rounded-full bg-white/25" aria-hidden="true" />
-              <span className="rounded-full border border-[#22D3EE]/30 bg-[#22D3EE]/10 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#67E8F9]">
+              <span className="h-1 w-1 rounded-full bg-slate-300" aria-hidden="true" />
+              <span className="rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#047857]">
                 {project.type}
               </span>
             </div>
 
-            <h3 className="mt-4 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+            <h3 className="mt-4 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
               {project.title}
             </h3>
-            <p className="mt-1.5 text-[14.5px] font-medium text-[#93A3BC]">
+            <p className="mt-1.5 text-[14.5px] font-semibold text-[#64748B]">
               {project.tagline}
             </p>
 
-            <p className="mt-5 text-[15px] leading-[1.72] text-[#A5B0C5]">
+            <p className="mt-5 text-[15px] leading-[1.72] text-[#475569]">
               {project.description}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              {project.focusAreas.map((area) => (
+              {project.focusAreas.map((area, index) => (
                 <span
                   key={area}
-                  className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-[#CBD5E1]"
+                  className={`rounded-full border px-3 py-1 font-mono text-[11px] font-medium ${FOCUS_TAG_COLORS[index % FOCUS_TAG_COLORS.length]}`}
                 >
                   {area}
                 </span>
@@ -185,16 +206,16 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-white/8 pt-6">
+          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-6">
             <Magnetic>
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#6366F1] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_8px_26px_-10px_rgba(59,130,246,0.55)] transition-all hover:shadow-[0_12px_32px_-8px_rgba(99,102,241,0.7)]"
+                className="btn-colorful inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-semibold"
               >
                 <span>Live Demo</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
               </a>
             </Magnetic>
 
@@ -203,9 +224,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/[0.04] px-5 py-2.5 text-[13.5px] font-medium text-[#F4F6FB] transition-colors hover:border-[#60A5FA]/45 hover:bg-white/[0.08]"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300/80 bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#0F172A] shadow-sm transition-colors hover:border-[#2563EB]/45 hover:bg-[#EFF6FF]"
               >
-                <Github className="h-4 w-4" strokeWidth={1.75} />
+                <Github className="h-4 w-4" strokeWidth={1.85} />
                 <span>GitHub</span>
               </a>
             </Magnetic>

@@ -11,7 +11,7 @@ import { Footer } from './components/Footer';
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#050608] text-[#F4F6FB]">
+      <div className="min-h-screen bg-[#FAFBFD] text-[#0F172A]">
         <Navbar />
         <main>
           <Hero />

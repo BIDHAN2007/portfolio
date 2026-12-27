@@ -39,12 +39,12 @@ export function HeroOrb() {
       style={{ perspective: '1200px' }}
       aria-hidden="true"
     >
-      {/* Soft ambient lighting behind composition */}
+      {/* Colorful pastel glow behind composition */}
       <div
-        className="pointer-events-none absolute h-[280px] w-[280px] rounded-full blur-[90px] sm:h-[340px] sm:w-[340px]"
+        className="pointer-events-none absolute h-[300px] w-[300px] rounded-full blur-[72px] sm:h-[360px] sm:w-[360px]"
         style={{
           background:
-            'radial-gradient(circle, rgba(59,130,246,0.22) 0%, rgba(139,92,246,0.16) 45%, rgba(34,211,238,0.06) 72%, transparent 100%)',
+            'conic-gradient(from 120deg, rgba(37,99,235,0.28), rgba(124,58,237,0.28), rgba(236,72,153,0.25), rgba(245,158,11,0.22), rgba(8,145,178,0.24), rgba(37,99,235,0.28))',
         }}
       />
 
@@ -62,101 +62,109 @@ export function HeroOrb() {
       >
         {/* Outer precision orbital ring */}
         <div
-          className="orbit-ring-1 absolute inset-0 rounded-full border border-white/12"
+          className="orbit-ring-1 absolute inset-0 rounded-full border-[1.5px] border-[#2563EB]/30"
           style={{
-            boxShadow: 'inset 0 0 40px rgba(59,130,246,0.08)',
+            boxShadow: 'inset 0 0 36px rgba(37,99,235,0.08)',
           }}
         >
-          <span className="absolute -top-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#60A5FA] shadow-[0_0_16px_rgba(96,165,250,0.85)]" />
+          <span className="absolute -top-2 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-gradient-to-br from-[#3B82F6] to-[#2563EB] shadow-[0_0_14px_rgba(37,99,235,0.75)]" />
         </div>
 
-        {/* Counter-rotating violet/cyan meridian ring */}
+        {/* Counter-rotating pink/violet meridian ring */}
         <div
-          className="orbit-ring-2 absolute inset-7 rounded-full border border-[#8B5CF6]/25"
+          className="orbit-ring-2 absolute inset-7 rounded-full border-[1.5px] border-[#EC4899]/35"
           style={{
-            boxShadow: 'inset 0 0 32px rgba(139,92,246,0.08)',
+            boxShadow: 'inset 0 0 30px rgba(236,72,153,0.08)',
           }}
         >
-          <span className="absolute -right-1 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-[#22D3EE] shadow-[0_0_12px_rgba(34,211,238,0.8)]" />
+          <span className="absolute -right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-gradient-to-br from-[#F59E0B] to-[#EC4899] shadow-[0_0_12px_rgba(236,72,153,0.7)]" />
         </div>
 
-        {/* Inner dashed precision ring */}
+        {/* Inner dashed teal ring */}
         <div
-          className="absolute inset-16 rounded-full border border-dashed border-white/10"
+          className="absolute inset-16 rounded-full border border-dashed border-[#0891B2]/35"
           style={{ transform: 'translateZ(-18px)' }}
         />
 
-        {/* Central glassmorphic core */}
+        {/* Central light frosted core */}
         <div
-          className="float-gentle glass-panel relative flex h-44 w-44 flex-col items-center justify-center rounded-3xl sm:h-48 sm:w-48"
+          className="float-gentle relative flex h-44 w-44 flex-col items-center justify-center rounded-3xl border border-white/90 bg-white/90 backdrop-blur-xl sm:h-48 sm:w-48"
           style={{
             transform: 'translateZ(36px)',
             boxShadow:
-              'inset 0 1px 0 rgba(255,255,255,0.12), 0 30px 70px -20px rgba(0,0,0,0.85), 0 0 55px -18px rgba(59,130,246,0.35)',
+              '0 28px 60px -22px rgba(124,58,237,0.28), 0 12px 28px -12px rgba(37,99,235,0.2), inset 0 1px 0 rgba(255,255,255,1)',
           }}
         >
           <div
-            className="absolute inset-[1px] rounded-[23px] opacity-55"
+            className="absolute inset-[2px] rounded-[22px] opacity-90"
             style={{
               background:
-                'radial-gradient(circle at 25% 20%, rgba(96,165,250,0.18), transparent 55%), radial-gradient(circle at 80% 80%, rgba(139,92,246,0.18), transparent 55%)',
+                'radial-gradient(circle at 20% 18%, rgba(219,234,254,0.85), transparent 55%), radial-gradient(circle at 82% 80%, rgba(252,231,243,0.85), transparent 55%), radial-gradient(circle at 80% 18%, rgba(237,233,254,0.75), transparent 50%)',
             }}
           />
 
-          <span className="relative font-display text-[58px] font-bold leading-none tracking-[-0.05em] text-white sm:text-[66px]">
+          <span className="relative font-display text-[58px] font-bold leading-none tracking-[-0.05em] text-[#0F172A] sm:text-[66px]">
             B<span className="accent-gradient-text">.</span>
           </span>
-          <span className="relative mt-2.5 font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#93A3BC]">
+          <span className="relative mt-2.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#475569]">
             DEV · BCA
           </span>
 
-          <div className="relative mt-4 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/35 px-2.5 py-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#22D3EE]" />
-            <span className="font-mono text-[9.5px] tracking-[0.1em] text-[#CBD5E1]">
+          <div className="relative mt-4 flex items-center gap-1.5 rounded-full border border-[#059669]/25 bg-[#ECFDF5] px-2.5 py-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+            <span className="font-mono text-[9.5px] font-semibold tracking-[0.1em] text-[#047857]">
               EXPLORING
             </span>
           </div>
         </div>
 
-        {/* Floating corner node chips */}
+        {/* Floating colorful corner chips */}
         <motion.div
           animate={prefersReduced ? undefined : { y: [0, -6, 0] }}
           transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-          className="glass-panel absolute -left-2 top-8 flex items-center gap-2 rounded-xl px-3 py-2 sm:-left-6 sm:top-10"
+          className="absolute -left-2 top-8 flex items-center gap-2 rounded-xl border border-[#BFDBFE] bg-white/95 px-3 py-2 shadow-[0_12px_28px_-14px_rgba(37,99,235,0.45)] backdrop-blur-md sm:-left-6 sm:top-10"
           style={{ transform: 'translateZ(60px)' }}
         >
-          <Code2 className="h-3.5 w-3.5 text-[#60A5FA]" strokeWidth={1.8} />
-          <span className="font-mono text-[10.5px] text-[#E2E8F0]">Web Dev</span>
+          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]">
+            <Code2 className="h-3.5 w-3.5" strokeWidth={2} />
+          </span>
+          <span className="font-mono text-[10.5px] font-semibold text-[#1E3A8A]">Web Dev</span>
         </motion.div>
 
         <motion.div
           animate={prefersReduced ? undefined : { y: [0, 7, 0] }}
           transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-          className="glass-panel absolute -right-2 top-16 flex items-center gap-2 rounded-xl px-3 py-2 sm:-right-6 sm:top-14"
+          className="absolute -right-2 top-16 flex items-center gap-2 rounded-xl border border-[#DDD6FE] bg-white/95 px-3 py-2 shadow-[0_12px_28px_-14px_rgba(124,58,237,0.45)] backdrop-blur-md sm:-right-6 sm:top-14"
           style={{ transform: 'translateZ(50px)' }}
         >
-          <Sparkles className="h-3.5 w-3.5 text-[#A78BFA]" strokeWidth={1.8} />
-          <span className="font-mono text-[10.5px] text-[#E2E8F0]">AI / ML</span>
+          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#F5F3FF] text-[#7C3AED]">
+            <Sparkles className="h-3.5 w-3.5" strokeWidth={2} />
+          </span>
+          <span className="font-mono text-[10.5px] font-semibold text-[#4C1D95]">AI / ML</span>
         </motion.div>
 
         <motion.div
           animate={prefersReduced ? undefined : { y: [0, -5, 0] }}
           transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-          className="glass-panel absolute bottom-10 -left-1 flex items-center gap-2 rounded-xl px-3 py-2 sm:-left-4 sm:bottom-12"
+          className="absolute bottom-10 -left-1 flex items-center gap-2 rounded-xl border border-[#A7F3D0] bg-white/95 px-3 py-2 shadow-[0_12px_28px_-14px_rgba(5,150,105,0.45)] backdrop-blur-md sm:-left-4 sm:bottom-12"
           style={{ transform: 'translateZ(48px)' }}
         >
-          <ShieldCheck className="h-3.5 w-3.5 text-[#22D3EE]" strokeWidth={1.8} />
-          <span className="font-mono text-[10.5px] text-[#E2E8F0]">Security</span>
+          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#ECFDF5] text-[#059669]">
+            <ShieldCheck className="h-3.5 w-3.5" strokeWidth={2} />
+          </span>
+          <span className="font-mono text-[10.5px] font-semibold text-[#065F46]">Security</span>
         </motion.div>
 
         <motion.div
           animate={prefersReduced ? undefined : { y: [0, 6, 0] }}
           transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
-          className="glass-panel absolute bottom-6 -right-1 flex items-center gap-2 rounded-xl px-3 py-2 sm:-right-5 sm:bottom-8"
+          className="absolute bottom-6 -right-1 flex items-center gap-2 rounded-xl border border-[#FED7AA] bg-white/95 px-3 py-2 shadow-[0_12px_28px_-14px_rgba(234,88,12,0.42)] backdrop-blur-md sm:-right-5 sm:bottom-8"
           style={{ transform: 'translateZ(64px)' }}
         >
-          <Cpu className="h-3.5 w-3.5 text-[#60A5FA]" strokeWidth={1.8} />
-          <span className="font-mono text-[10.5px] text-[#E2E8F0]">Python</span>
+          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#EA580C]">
+            <Cpu className="h-3.5 w-3.5" strokeWidth={2} />
+          </span>
+          <span className="font-mono text-[10.5px] font-semibold text-[#9A3412]">Python</span>
         </motion.div>
       </motion.div>
     </div>

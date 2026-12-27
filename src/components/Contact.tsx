@@ -40,14 +40,28 @@ export function Contact() {
   return (
     <section id="contact" className="relative scroll-mt-20 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="glass-panel relative overflow-hidden rounded-3xl p-7 sm:p-12 lg:p-16">
-          {/* Subtle atmospheric glow */}
+        <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_30px_70px_-34px_rgba(124,58,237,0.22),0_12px_28px_-16px_rgba(15,23,42,0.12)] sm:p-12 lg:p-16">
+          {/* Top colorful accent bar */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-28 right-0 h-80 w-80 rounded-full opacity-25 blur-[110px]"
+            className="absolute inset-x-0 top-0 h-[4px] bg-gradient-to-r from-[#2563EB] via-[#7C3AED] via-55% via-[#EC4899] to-[#F59E0B]"
+          />
+
+          {/* Soft pastel corner glows */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full opacity-45 blur-[95px]"
             style={{
               background:
-                'radial-gradient(circle, rgba(59,130,246,0.65) 0%, rgba(139,92,246,0.45) 55%, transparent 100%)',
+                'radial-gradient(circle, rgba(236,72,153,0.45) 0%, rgba(124,58,237,0.35) 50%, transparent 100%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-24 -top-20 h-72 w-72 rounded-full opacity-45 blur-[90px]"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(59,130,246,0.4) 0%, rgba(34,211,238,0.25) 55%, transparent 100%)',
             }}
           />
 
@@ -66,9 +80,9 @@ export function Contact() {
                   <button
                     type="button"
                     onClick={() => setFormOpen((prev) => !prev)}
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#6366F1] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_10px_30px_-10px_rgba(59,130,246,0.55)] transition-all hover:shadow-[0_14px_34px_-8px_rgba(99,102,241,0.7)]"
+                    className="btn-colorful inline-flex items-center gap-2 rounded-full px-6 py-3 text-[14px] font-semibold"
                   >
-                    <Mail className="h-4 w-4" strokeWidth={1.85} />
+                    <Mail className="h-4 w-4" strokeWidth={2} />
                     <span>{formOpen ? 'Hide Message Form' : 'Send a Message'}</span>
                   </button>
                 </Magnetic>
@@ -78,11 +92,11 @@ export function Contact() {
                     href={PROFILE.links.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/[0.04] px-6 py-3 text-[14px] font-medium text-[#F4F6FB] transition-colors hover:border-[#60A5FA]/45 hover:bg-white/[0.08]"
+                    className="inline-flex items-center gap-2 rounded-full border border-slate-300/80 bg-white px-6 py-3 text-[14px] font-semibold text-[#0F172A] shadow-sm transition-colors hover:border-[#2563EB]/45 hover:bg-[#EFF6FF]"
                   >
-                    <Github className="h-4 w-4" strokeWidth={1.8} />
+                    <Github className="h-4 w-4" strokeWidth={1.85} />
                     <span>GitHub</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#93A3BC]" strokeWidth={1.8} />
+                    <ArrowUpRight className="h-3.5 w-3.5 text-slate-500" strokeWidth={2} />
                   </a>
                 </Magnetic>
               </div>
@@ -90,12 +104,12 @@ export function Contact() {
 
             <div className="space-y-3 lg:col-span-5">
               {/* Email placeholder row */}
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/30 px-4 py-3.5">
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#FBCFE8] bg-[#FDF2F8]/65 px-4 py-3.5">
                 <div className="min-w-0">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B768C]">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#BE185D]">
                     Email (placeholder)
                   </p>
-                  <p className="truncate text-[14px] font-medium text-[#F4F6FB]">
+                  <p className="truncate text-[14px] font-semibold text-[#0F172A]">
                     {PROFILE.links.emailPlaceholder}
                   </p>
                 </div>
@@ -103,16 +117,16 @@ export function Contact() {
                   type="button"
                   onClick={handleCopy}
                   aria-label="Copy placeholder email"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] text-[#CBD5E1] transition-colors hover:border-[#60A5FA]/45 hover:text-white"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#F9A8D4] bg-white px-3 py-1.5 font-mono text-[11px] font-semibold text-[#BE185D] shadow-sm transition-colors hover:bg-[#FCE7F3]"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#22D3EE]" strokeWidth={2} />
+                      <Check className="h-3.5 w-3.5 text-[#059669]" strokeWidth={2.2} />
                       <span>Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      <Copy className="h-3.5 w-3.5" strokeWidth={1.9} />
                       <span>Copy</span>
                     </>
                   )}
@@ -124,20 +138,22 @@ export function Contact() {
                 href={PROFILE.links.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/30 px-4 py-3.5 transition-colors hover:border-[#60A5FA]/40"
+                className="flex items-center justify-between rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF]/65 px-4 py-3.5 transition-colors hover:border-[#60A5FA] hover:bg-[#EFF6FF]"
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <Github className="h-4.5 w-4.5 shrink-0 text-[#60A5FA]" strokeWidth={1.75} />
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#2563EB] shadow-sm">
+                    <Github className="h-4.5 w-4.5" strokeWidth={1.9} />
+                  </span>
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B768C]">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1D4ED8]">
                       GitHub
                     </p>
-                    <p className="truncate text-[14px] font-medium text-[#F4F6FB]">
+                    <p className="truncate text-[14px] font-semibold text-[#0F172A]">
                       {PROFILE.links.githubLabel}
                     </p>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#93A3BC]" strokeWidth={1.8} />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#2563EB]" strokeWidth={2} />
               </a>
 
               {/* LinkedIn placeholder */}
@@ -145,20 +161,22 @@ export function Contact() {
                 href={PROFILE.links.linkedinPlaceholder}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/30 px-4 py-3.5 transition-colors hover:border-[#8B5CF6]/40"
+                className="flex items-center justify-between rounded-2xl border border-[#DDD6FE] bg-[#F5F3FF]/65 px-4 py-3.5 transition-colors hover:border-[#A78BFA] hover:bg-[#F5F3FF]"
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <Linkedin className="h-4.5 w-4.5 shrink-0 text-[#A78BFA]" strokeWidth={1.75} />
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#7C3AED] shadow-sm">
+                    <Linkedin className="h-4.5 w-4.5" strokeWidth={1.9} />
+                  </span>
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B768C]">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6D28D9]">
                       LinkedIn (placeholder)
                     </p>
-                    <p className="truncate text-[14px] font-medium text-[#F4F6FB]">
+                    <p className="truncate text-[14px] font-semibold text-[#0F172A]">
                       {PROFILE.links.linkedinLabel}
                     </p>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#93A3BC]" strokeWidth={1.8} />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#7C3AED]" strokeWidth={2} />
               </a>
             </div>
           </div>
@@ -169,20 +187,20 @@ export function Contact() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 mt-10 border-t border-white/10 pt-8"
+              className="relative z-10 mt-10 border-t border-slate-200 pt-8"
             >
               {submitted ? (
-                <div className="rounded-2xl border border-[#22D3EE]/25 bg-[#0A101D] p-6">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#22D3EE]/15 text-[#67E8F9]">
-                    <Check className="h-5 w-5" strokeWidth={2} />
+                <div className="rounded-2xl border border-[#A7F3D0] bg-[#ECFDF5] p-6">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#059669] text-white">
+                    <Check className="h-5 w-5" strokeWidth={2.2} />
                   </div>
-                  <h3 className="mt-4 font-display text-[18px] font-semibold text-white">
+                  <h3 className="mt-4 font-display text-[18px] font-bold text-[#064E3B]">
                     Draft captured (demo form)
                   </h3>
-                  <p className="mt-1.5 max-w-xl text-[14px] leading-[1.65] text-[#A5B0C5]">
+                  <p className="mt-1.5 max-w-xl text-[14px] leading-[1.65] text-[#065F46]">
                     Thanks, {name}. Connect this form to a backend service (such as Formspree,
                     Resend, or a serverless API route) and update your real email in{' '}
-                    <code className="rounded bg-white/8 px-1.5 py-0.5 font-mono text-[12px] text-[#E2E8F0]">
+                    <code className="rounded bg-white/80 px-1.5 py-0.5 font-mono text-[12px] text-[#064E3B]">
                       src/data/portfolio.ts
                     </code>
                     .
@@ -195,7 +213,7 @@ export function Contact() {
                       setEmail('');
                       setMessage('');
                     }}
-                    className="mt-5 rounded-full border border-white/14 bg-white/[0.04] px-4 py-2 text-[13px] font-medium text-white transition-colors hover:border-[#60A5FA]/45"
+                    className="mt-5 rounded-full border border-[#6EE7B7] bg-white px-4 py-2 text-[13px] font-semibold text-[#047857] transition-colors hover:bg-[#D1FAE5]"
                   >
                     Write another message
                   </button>
@@ -206,7 +224,7 @@ export function Contact() {
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-[#93A3BC]"
+                        className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#475569]"
                       >
                         Name
                       </label>
@@ -217,13 +235,13 @@ export function Contact() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your name"
-                        className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-[14px] text-white placeholder:text-[#6B768C] focus:border-[#60A5FA] focus:outline-none"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-[14px] text-[#0F172A] placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/15"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-[#93A3BC]"
+                        className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#475569]"
                       >
                         Email
                       </label>
@@ -234,14 +252,14 @@ export function Contact() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-[14px] text-white placeholder:text-[#6B768C] focus:border-[#60A5FA] focus:outline-none"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-[14px] text-[#0F172A] placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/15"
                       />
                     </div>
                   </div>
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-[#93A3BC]"
+                      className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#475569]"
                     >
                       Message
                     </label>
@@ -252,19 +270,19 @@ export function Contact() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Write your message..."
-                      className="w-full resize-none rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-[14px] leading-[1.6] text-white placeholder:text-[#6B768C] focus:border-[#60A5FA] focus:outline-none"
+                      className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-[14px] leading-[1.6] text-[#0F172A] placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/15"
                     />
                   </div>
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-[12px] text-[#6B768C]">
+                    <p className="text-[12px] text-[#64748B]">
                       Demo form — connect to Formspree, Resend, or an API route before launch.
                     </p>
                     <button
                       type="submit"
-                      className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#050608] transition-opacity hover:opacity-90"
+                      className="btn-colorful inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-semibold"
                     >
                       <span>Send Message</span>
-                      <Send className="h-3.5 w-3.5" strokeWidth={2} />
+                      <Send className="h-3.5 w-3.5" strokeWidth={2.1} />
                     </button>
                   </div>
                 </form>

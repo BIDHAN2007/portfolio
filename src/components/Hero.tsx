@@ -17,7 +17,7 @@ export function Hero() {
 
   const pointerX = useMotionValue(50);
   const pointerY = useMotionValue(38);
-  const spotlight = useMotionTemplate`radial-gradient(640px circle at ${pointerX}% ${pointerY}%, rgba(59, 130, 246, 0.13), rgba(139, 92, 246, 0.06) 40%, transparent 72%)`;
+  const spotlight = useMotionTemplate`radial-gradient(620px circle at ${pointerX}% ${pointerY}%, rgba(124, 58, 237, 0.08), rgba(236, 72, 153, 0.05) 38%, transparent 72%)`;
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -37,22 +37,34 @@ export function Hero() {
     <section
       id="home"
       onMouseMove={handleMouseMove}
-      className="relative flex min-h-screen items-center overflow-hidden pt-20 pb-16 sm:pt-24 sm:pb-20"
+      className="relative flex min-h-screen items-center overflow-hidden bg-[#FAFBFD] pt-20 pb-16 sm:pt-24 sm:pb-20"
     >
-      {/* Background atmospheric lighting & fine grid */}
+      {/* Colorful pastel watercolor mesh blobs & crisp light grid */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="hero-grid absolute inset-0 opacity-85" />
+        <div className="hero-grid absolute inset-0 opacity-90" />
         <motion.div
           className="absolute inset-0 transition-opacity duration-500"
           style={prefersReduced ? undefined : { background: spotlight }}
         />
         <div
-          className="absolute -top-40 left-1/4 h-[460px] w-[460px] rounded-full opacity-25 blur-[130px]"
-          style={{ background: 'radial-gradient(circle, #3B82F6 0%, transparent 70%)' }}
+          className="absolute -top-32 -left-24 h-[460px] w-[460px] rounded-full opacity-55 blur-[110px]"
+          style={{ background: 'radial-gradient(circle, #93C5FD 0%, transparent 70%)' }}
         />
         <div
-          className="absolute bottom-0 right-1/5 h-[420px] w-[420px] rounded-full opacity-20 blur-[140px]"
-          style={{ background: 'radial-gradient(circle, #8B5CF6 0%, transparent 70%)' }}
+          className="absolute top-12 right-[-80px] h-[440px] w-[440px] rounded-full opacity-50 blur-[115px]"
+          style={{ background: 'radial-gradient(circle, #C4B5FD 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute -bottom-24 left-1/3 h-[380px] w-[380px] rounded-full opacity-45 blur-[110px]"
+          style={{ background: 'radial-gradient(circle, #FBCFE8 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute bottom-8 right-1/4 h-[320px] w-[320px] rounded-full opacity-40 blur-[105px]"
+          style={{ background: 'radial-gradient(circle, #FDE68A 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute top-1/2 left-10 h-[260px] w-[260px] rounded-full opacity-35 blur-[95px]"
+          style={{ background: 'radial-gradient(circle, #A5F3FC 0%, transparent 70%)' }}
         />
       </div>
 
@@ -64,10 +76,10 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 backdrop-blur-md"
+              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#7C3AED]/20 bg-white/85 px-3.5 py-1.5 shadow-[0_8px_22px_-14px_rgba(124,58,237,0.35)] backdrop-blur-md"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#22D3EE] shadow-[0_0_10px_rgba(34,211,238,0.85)]" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#CBD5E1]">
+              <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[#059669] to-[#0891B2] shadow-[0_0_8px_rgba(5,150,105,0.55)]" />
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.13em] text-[#334155]">
                 {PROFILE.profession} · BCA Honours
               </span>
             </motion.div>
@@ -76,7 +88,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-[clamp(2.55rem,5.8vw,4.6rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[#F4F6FB]"
+              className="font-display text-[clamp(2.55rem,5.8vw,4.6rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[#0F172A]"
             >
               <span className="block">{PROFILE.heroHeadingLine1}</span>
               <span className="accent-gradient-text mt-1 block">
@@ -89,9 +101,9 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 flex min-h-[28px] flex-wrap items-center gap-2 font-mono text-[13px] text-[#93A3BC] sm:text-[14px]"
+              className="mt-6 flex min-h-[28px] flex-wrap items-center gap-2 font-mono text-[13px] text-[#475569] sm:text-[14px]"
             >
-              <span className="text-[#6B768C]">&gt; exploring</span>
+              <span className="font-semibold text-[#7C3AED]">&gt; exploring</span>
               <div className="relative h-6 overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.span
@@ -100,7 +112,7 @@ export function Hero() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                    className="inline-block font-medium text-[#E2E8F0]"
+                    className="inline-block rounded-md bg-gradient-to-r from-[#EFF6FF] via-[#F5F3FF] to-[#FDF2F8] px-2 font-semibold text-[#1E293B]"
                   >
                     {PROFILE.rotatingInterests[interestIndex]}
                   </motion.span>
@@ -112,7 +124,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 max-w-xl text-[15.5px] leading-[1.72] text-[#A5B0C5] sm:text-[17px]"
+              className="mt-5 max-w-xl text-[15.5px] leading-[1.72] text-[#475569] sm:text-[17px]"
             >
               {PROFILE.heroSupporting}
             </motion.p>
@@ -127,7 +139,7 @@ export function Hero() {
               <Magnetic>
                 <a
                   href="#projects"
-                  className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#6366F1] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_10px_30px_-10px_rgba(59,130,246,0.6)] transition-all duration-200 hover:shadow-[0_14px_34px_-8px_rgba(99,102,241,0.7)]"
+                  className="btn-colorful group inline-flex items-center gap-2 rounded-full px-6 py-3 text-[14px] font-semibold"
                 >
                   <span>View Projects</span>
                   <ArrowDownRight
@@ -140,12 +152,12 @@ export function Hero() {
               <Magnetic>
                 <a
                   href="#contact"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/[0.04] px-6 py-3 text-[14px] font-medium text-[#F4F6FB] backdrop-blur-md transition-all duration-200 hover:border-[#60A5FA]/45 hover:bg-white/[0.08]"
+                  className="group inline-flex items-center gap-2 rounded-full border border-slate-300/80 bg-white/85 px-6 py-3 text-[14px] font-semibold text-[#0F172A] shadow-[0_8px_20px_-14px_rgba(15,23,42,0.2)] backdrop-blur-md transition-all duration-200 hover:border-[#7C3AED]/45 hover:bg-[#F5F3FF]"
                 >
                   <span>Contact Me</span>
                   <ArrowRight
-                    className="h-4 w-4 text-[#93A3BC] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white"
-                    strokeWidth={1.8}
+                    className="h-4 w-4 text-[#7C3AED] transition-transform duration-200 group-hover:translate-x-0.5"
+                    strokeWidth={2}
                   />
                 </a>
               </Magnetic>
@@ -156,15 +168,15 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.42 }}
-              className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/8 pt-6"
+              className="mt-10 flex flex-wrap items-center gap-6 border-t border-slate-200/80 pt-6"
             >
               <a
                 href={PROFILE.links.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 text-[13.5px] font-medium text-[#93A3BC] transition-colors hover:text-white"
+                className="inline-flex items-center gap-2 text-[13.5px] font-medium text-slate-600 transition-colors hover:text-[#2563EB]"
               >
-                <Github className="h-4 w-4" strokeWidth={1.75} />
+                <Github className="h-4 w-4 text-[#0F172A]" strokeWidth={1.85} />
                 <span>GitHub</span>
               </a>
 
@@ -172,18 +184,18 @@ export function Hero() {
                 href={PROFILE.links.linkedinPlaceholder}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 text-[13.5px] font-medium text-[#93A3BC] transition-colors hover:text-white"
+                className="inline-flex items-center gap-2 text-[13.5px] font-medium text-slate-600 transition-colors hover:text-[#7C3AED]"
               >
-                <Linkedin className="h-4 w-4" strokeWidth={1.75} />
+                <Linkedin className="h-4 w-4 text-[#0284C7]" strokeWidth={1.85} />
                 <span>
                   LinkedIn{' '}
-                  <span className="font-mono text-[11px] text-[#6B768C]">(placeholder)</span>
+                  <span className="font-mono text-[11px] text-slate-400">(placeholder)</span>
                 </span>
               </a>
             </motion.div>
           </div>
 
-          {/* Right column: Abstract 3D-inspired interactive orb */}
+          {/* Right column: Abstract colorful 3D-inspired interactive orb */}
           <motion.div
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -202,13 +214,15 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.85, duration: 0.6 }}
-        className="hidden sm:flex absolute bottom-7 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-[#6B768C] transition-colors hover:text-[#CBD5E1]"
+        className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-slate-500 transition-colors hover:text-[#7C3AED] sm:flex"
       >
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em]">Scroll</span>
+        <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em]">
+          Scroll
+        </span>
         <motion.span
           animate={prefersReduced ? undefined : { y: [0, 5, 0] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-6 w-[1px] bg-gradient-to-b from-[#60A5FA]/70 to-transparent"
+          className="h-6 w-[2px] rounded-full bg-gradient-to-b from-[#2563EB] via-[#EC4899] to-transparent"
         />
       </motion.a>
     </section>
