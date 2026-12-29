@@ -792,33 +792,6 @@ export function World3D({ zone, onZoneChange, onOpenModal, onCopyEmail }: World3
       targets.push({ mesh: board, kind: 'contact-link', id: s.label, label: s.label, onClick: s.onClick });
     });
 
-    // ======== FEMALE TOURIST / GUIDE AVATAR (from user's reference photo!) ========
-    const avatarGroup = new THREE.Group();
-    const texLoader = new THREE.TextureLoader();
-    const avatarTex = texLoader.load('/avatar-guide.png');
-    avatarTex.colorSpace = THREE.SRGBColorSpace;
-    const avatarMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.18, 3.25),
-      new THREE.MeshBasicMaterial({
-        map: avatarTex,
-        transparent: true,
-        alphaTest: 0.08,
-        side: THREE.DoubleSide,
-      }),
-    );
-    avatarMesh.position.y = 1.62;
-    avatarGroup.add(avatarMesh);
-
-    // Soft grounded contact shadow oval beneath shoes
-    const shadowDisc = new THREE.Mesh(
-      new THREE.CircleGeometry(0.68, 24),
-      new THREE.MeshBasicMaterial({ color: '#0F172A', transparent: true, opacity: 0.22, depthWrite: false }),
-    );
-    shadowDisc.rotation.x = -Math.PI / 2;
-    shadowDisc.position.y = 0.02;
-    avatarGroup.add(shadowDisc);
-    scene.add(avatarGroup);
-
     // ======== PARTICLE SYSTEM (420 sunlit golden motes & pastel blossom particles!) ========
     const pCount = 420;
     const pPos = new Float32Array(pCount * 3);
@@ -855,7 +828,6 @@ export function World3D({ zone, onZoneChange, onOpenModal, onCopyEmail }: World3
     const raycaster = new THREE.Raycaster();
     let hallScrollZ = 1.5;
     let targetHallZ = 1.5;
-    let lastAvatarX = 0;
 
     const onPointerMove = (e: PointerEvent) => {
       const rect = renderer.domElement.getBoundingClientRect();
@@ -978,36 +950,6 @@ export function World3D({ zone, onZoneChange, onOpenModal, onCopyEmail }: World3
         camera.position.lerp(new THREE.Vector3(mouse.x * 0.85, 2.35 + mouse.y * 0.2, 7.6), 0.06);
         camera.lookAt(0, 1.4, -4);
       }
-
-      // ===== CURSOR-FOLLOWING FEMALE TOURIST / GUIDE AVATAR =====
-      const avatarTargetX = mouse.x * (z === 'hallway' ? 2.6 : 3.2);
-      const avatarTargetZ =
-        z === 'hallway'
-          ? hallScrollZ - 0.8
-          : z === 'exterior'
-            ? 4.2
-            : z === 'projects'
-              ? 1.8
-              : z === 'achievements'
-                ? 2.2
-                : z === 'about'
-                  ? 1.5
-                  : 3.1;
-      const avatarBaseY = z === 'about' ? -0.1 : z === 'contact' ? 0.16 : 0;
-
-      avatarGroup.position.x += (avatarTargetX - avatarGroup.position.x) * 0.055;
-      avatarGroup.position.z += (avatarTargetZ - avatarGroup.position.z) * 0.08;
-      const dx = avatarGroup.position.x - lastAvatarX;
-      lastAvatarX = avatarGroup.position.x;
-
-      // Subtle walking stride bob & lean toward movement direction!
-      const speed = Math.min(1, Math.abs(dx) * 18);
-      avatarMesh.position.y = 1.62 + avatarBaseY + Math.sin(t * (2.6 + speed * 5.2)) * (0.04 + speed * 0.08);
-      avatarMesh.rotation.z = THREE.MathUtils.clamp(-dx * 2.2, -0.12, 0.12);
-      shadowDisc.position.y = avatarBaseY + 0.02;
-      shadowDisc.scale.setScalar(1 - speed * 0.1);
-      // Always gently face the camera
-      avatarMesh.lookAt(camera.position.x, avatarMesh.position.y + avatarGroup.position.y, camera.position.z);
 
       // Animate drifting achievements & skill balloons
       achFloats.forEach((b, i) => {

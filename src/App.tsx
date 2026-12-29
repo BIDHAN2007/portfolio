@@ -8,7 +8,7 @@ import { TourModals, type ModalPayload } from './components/TourModals';
 const ZONE_META: Record<ZoneId, { title: string; hint: string; accent: string }> = {
   exterior: {
     title: 'Front Courtyard',
-    hint: 'Click the PORTFOLIO door or press Explore to step inside · Move cursor to guide the avatar',
+    hint: 'Click the PORTFOLIO door or press Explore to step inside',
     accent: '#2563EB',
   },
   hallway: {
